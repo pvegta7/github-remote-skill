@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub Remote · 技能说明</title>
+<style>
+  :root{
+    --ink:#12161f; --ink-2:#3d4657; --ink-3:#6b7488;
+    --line:#e3e6ee; --bg:#f7f8fb; --card:#ffffff;
+    --accent:#4b57e0; --accent-soft:#eef0ff;
+    --green:#1a8a5a; --green-soft:#e8f7f0;
+    --amber:#946200; --amber-soft:#fdf3e0;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:15px; line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  code{font-family:"SF Mono",Menlo,Consolas,monospace; font-size:.86em;}
+  a{color:var(--accent); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  /* ===== 顶部导航（sticky） ===== */
+  header.top{
+    position:sticky; top:0; z-index:20;
+    background:rgba(247,248,251,.86); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .top-in{
+    max-width:1080px; margin:0 auto; padding:12px 24px;
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:9px; font-weight:700; letter-spacing:-.2px;}
+  .dot{width:9px; height:9px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--accent-soft);}
+  .top nav{margin-left:auto; display:flex; gap:6px; flex-wrap:wrap;}
+  .top nav a{
+    padding:5px 10px; border-radius:7px; color:var(--ink-2); font-size:13px;
+  }
+  .top nav a:hover{background:#fff; color:var(--accent); text-decoration:none;}
+
+  main{max-width:1080px; margin:0 auto; padding:0 24px 72px;}
+
+  /* ===== Hero ===== */
+  .hero{padding:56px 0 40px; border-bottom:1px solid var(--line);}
+  .kicker{
+    display:inline-block; font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent); background:var(--accent-soft); padding:4px 10px; border-radius:999px; font-weight:600;
+  }
+  h1{
+    font-size:clamp(30px,5vw,46px); line-height:1.2; margin:18px 0 14px;
+    letter-spacing:-1.2px; font-weight:800;
+  }
+  .lede{font-size:17px; color:var(--ink-2); max-width:720px; margin:0;}
+  .meta{display:flex; gap:10px; flex-wrap:wrap; margin-top:24px;}
+  .chip{
+    background:var(--card); border:1px solid var(--line); border-radius:8px;
+    padding:6px 12px; font-size:13px; color:var(--ink-2);
+  }
+  .chip b{color:var(--ink);}
+
+  /* ===== 区块 ===== */
+  section{padding:48px 0 4px; scroll-margin-top:70px;}
+  h2{
+    font-size:23px; letter-spacing:-.5px; margin:0 0 6px;
+    display:flex; align-items:baseline; gap:10px;
+  }
+  h2 .num{
+    font-size:12px; font-weight:700; color:var(--accent); background:var(--accent-soft);
+    padding:2px 7px; border-radius:5px; font-family:"SF Mono",Menlo,monospace;
+  }
+  .sub{color:var(--ink-3); font-size:14px; margin:0 0 22px;}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(238px,1fr)); gap:14px;}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:16px 18px;
+  }
+  .card h3{
+    font-size:14px; margin:0 0 8px; letter-spacing:.02em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card h3 span.tick{
+    width:6px; height:6px; border-radius:2px; background:var(--accent); flex:none;
+  }
+  .card ul{margin:0; padding-left:0; list-style:none;}
+  .card li{
+    font-size:12.5px; color:var(--ink-2); padding:3px 0;
+    font-family:"SF Mono",Menlo,Consolas,monospace;
+    border-bottom:1px dashed #f0f2f7; word-break:break-all;
+  }
+  .card li:last-child{border-bottom:0;}
+
+  .steps{list-style:none; margin:0; padding:0; counter-reset:s;}
+  .steps li{
+    counter-increment:s; position:relative; padding:0 0 20px 46px;
+    border-left:2px solid var(--line); margin-left:15px;
+  }
+  .steps li:last-child{border-left-color:transparent; padding-bottom:0;}
+  .steps li::before{
+    content:counter(s); position:absolute; left:-16px; top:-2px;
+    width:30px; height:30px; border-radius:50%;
+    background:var(--card); border:1px solid var(--line);
+    color:var(--accent); font-weight:700; font-size:13px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .steps b{display:block; font-size:15px; margin-bottom:2px;}
+  .steps p{margin:0; color:var(--ink-2); font-size:14px;}
+
+  .note{
+    border-radius:12px; padding:16px 18px; font-size:14px;
+    border:1px solid var(--line); background:var(--card);
+  }
+  .note.warn{background:var(--amber-soft); border-color:#f3e2c0; color:#6d4a00;}
+  .note.ok{background:var(--green-soft); border-color:#cfeee0; color:#116042;}
+  .note p{margin:0 0 8px;}
+  .note p:last-child{margin:0;}
+  .note strong{color:inherit;}
+
+  .cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px;}
+
+  table{width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:14px;}
+  th,td{padding:11px 14px; text-align:left; border-bottom:1px solid var(--line);}
+  th{background:#f2f4fa; font-size:12.5px; letter-spacing:.04em; color:var(--ink-3); font-weight:600;}
+  tr:last-child td{border-bottom:0;}
+  td span.mono{font-family:"SF Mono",Menlo,monospace; font-size:12.5px; color:var(--ink);}
+
+  footer{
+    max-width:1080px; margin:0 auto; padding:28px 24px 48px;
+    border-top:1px solid var(--line); color:var(--ink-3); font-size:13px;
+    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+
+  @media (max-width:640px){
+    .top nav{display:none;}
+    .hero{padding:36px 0 30px;}
+    section{padding:36px 0 4px;}
+    .grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:440px){
+    .grid{grid-template-columns:1fr;}
+    main{padding:0 16px 56px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <span class="brand"><span class="dot"></span><span>GitHub Remote</span></span>
+    <nav>
+      <a href="#about">是什么</a>
+      <a href="#groups">能力分组</a>
+      <a href="#flow">工作流</a>
+      <a href="#rules">红线</a>
+      <a href="#fail">故障处理</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== Hero ===== -->
+  <div class="hero">
+    <span class="kicker">Skill · 技能说明</span>
+    <h1>用一个入口，<br>把 GitHub 交给 AI 打理</h1>
+    <p class="lede">
+      这份说明来自 <code>github-remote</code> 技能文档：通过已绑定的 GitHub 连接器，读取仓库、翻阅提交、管理 Issue 与 Pull Request，并在你确认之后才做写操作。
+    </p>
+    <div class="meta">
+      <span class="chip">工具数 <b>42</b></span>
+      <span class="chip">读操作 <b>默认执行</b></span>
+      <span class="chip">写操作 <b>需确认</b></span>
+      <span class="chip">无需自建 HTTP 调用</span>
+    </div>
+  </div>
+
+  <!-- ===== 是什么 ===== -->
+  <section id="about">
+    <h2><span class="num">01</span>技能定位</h2>
+    <p class="sub">不是万能 GitHub 客户端，只在已验证的能力边界内工作。</p>
+    <div class="cols">
+      <div class="note ok">
+        <p><strong>能做的</strong></p>
+        <p>查账号与组织、读写仓库文件、建分支、看提交、搜代码、处理 Issue 与 PR、读 Release 与 Tag、跑密钥扫描。</p>
+      </div>
+      <div class="note warn">
+        <p><strong>不做的事</strong></p>
+        <p>不编造仓库名、路径、ID 或操作结果；不用命令行、裸 HTTP 或手写协议去「复刻」这个连接器；不把凭证写进提示词或日志。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 能力分组 ===== -->
+  <section id="groups">
+    <h2><span class="num">02</span>能力分组</h2>
+    <p class="sub">同名工具按用途归档，方便挑最窄的那一个来用。</p>
+    <div class="grid">
+
+      <div class="card">
+        <h3><span class="tick"></span>账号与组织</h3>
+        <ul>
+          <li>get_me</li>
+          <li>get_teams</li>
+          <li>get_team_members</li>
+          <li>search_users</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="tick"></span>仓库与文件</h3>
+        <ul>
+          <li>create_repository</li>
+          <li>get_file_contents</li>
+          <li>create_or_update_file</li>
+          <li>delete_file</li>
+          <li>push_files</li>
+          <li>fork_repository</li>
+          <li>search_repositories</li>
+          <li>list_repository_collaborators</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="tick"></span>分支与提交</h3>
+        <ul>
+          <li>create_branch</li>
+          <li>list_branches</li>
+          <li>get_commit</li>
+          <li>list_commits</li>
+          <li>search_commits</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="tick"></span>Issue</h3>
+        <ul>
+          <li>list_issues</li>
+          <li>issue_read</li>
+          <li>issue_write</li>
+          <li>add_issue_comment</li>
+          <li>sub_issue_write</li>
+          <li>list_issue_types</li>
+          <li>list_issue_fields</li>
+          <li>search_issues</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="tick"></span>Pull Request</h3>
+        <ul>
+          <li>create_pull_request</li>
+          <li>list_pull_requests</li>
+          <li>pull_request_read</li>
+          <li>update_pull_request</li>
+          <li>merge_pull_request</li>
+          <li>pull_request_review_write</li>
+          <li>add_comment_to_pending_review</li>
+          <li>add_reply_to_pull_request_comment</li>
+          <li>update_pull_request_branch</li>
+          <li>request_copilot_review</li>
+          <li>search_pull_requests</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="tick"></span>代码与安全</h3>
+        <ul>
+          <li>search_code</li>
+          <li>run_secret_scanning</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="tick"></span>发布与标签</h3>
+        <ul>
+          <li>list_releases</li>
+          <li>get_latest_release</li>
+          <li>get_release_by_tag</li>
+          <li>list_tags</li>
+          <li>get_tag</li>
+          <li>get_label</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 工作流 ===== -->
+  <section id="flow">
+    <h2><span class="num">03</span>标准工作流</h2>
+    <p class="sub">五步走完一次调用，顺序不能倒。</p>
+    <ol class="steps">
+      <li>
+        <b>锁清对象</b>
+        <p>先明确实体、标识、范围、时间区间、筛选条件和想要的输出格式，模糊的地方优先查一次再说。</p>
+      </li>
+      <li>
+        <b>判断动作类型</b>
+        <p>这次是查询、搜索、分析，还是新建、修改、删除、发布、合并、改权限。</p>
+      </li>
+      <li>
+        <b>不猜标识</b>
+        <p>仓库名、路径、编号、账号一律靠实时查询解决，绝不凭记忆填。</p>
+      </li>
+      <li>
+        <b>按当前接口传参</b>
+        <p>只传现在支持的字段，保留分页、状态、单位、时间戳和返回的标识。</p>
+      </li>
+      <li>
+        <b>先看外层状态</b>
+        <p>确认外层错误和提供方状态，再读结果字段；空结果不等于全部完成。</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===== 红线 ===== -->
+  <section id="rules">
+    <h2><span class="num">04</span>必须守住的红线</h2>
+    <p class="sub">写操作永远排在确认之后。</p>
+    <div class="note warn">
+      <p><strong>外部写操作需明确确认：</strong>建仓库、推文件、删文件、合并 PR、发布 Release、改权限、发评论，任何会留下外部痕迹的动作都要先拿到你的同意。</p>
+      <p><strong>凭证不出门：</strong>访问令牌、私钥、授权材料不进入提示词、日志和最终回答。</p>
+    </div>
+    <table>
+      <thead>
+        <tr><th style="width:32%">场景</th><th>正确做法</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>只想知道某仓库某个文件的内容</td><td>用 <span class="mono">get_file_contents</span>，不要顺手把整个仓库克隆下来</td></tr>
+        <tr><td>想在众多仓库里找一段代码</td><td>用 <span class="mono">search_code</span>，它走 GitHub 原生检索引擎</td></tr>
+        <tr><td>要改文件</td><td>单文件用 <span class="mono">create_or_update_file</span>，多文件同一次提交用 <span class="mono">push_files</span></td></tr>
+        <tr><td>检查改动里有没有密钥</td><td>提交前用 <span class="mono">run_secret_scanning</span> 扫一遍</td></tr>
+        <tr><td>要合入代码</td><td><span class="mono">create_pull_request</span> 建 PR，评审通过后再 <span class="mono">merge_pull_request</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 故障处理 ===== -->
+  <section id="fail">
+    <h2><span class="num">05</span>出错时怎么处理</h2>
+    <p class="sub">重试有次数上限，换供应商不在选项里。</p>
+    <div class="cols">
+      <div class="note">
+        <p><strong>连接器不可用</strong></p>
+        <p>当前运行环境里没有可用工具时，直接说明不可用，不拿别的方式凑。</p>
+      </div>
+      <div class="note">
+        <p><strong>鉴权、配额、超时</strong></p>
+        <p>如实报出失败的操作，不泄露任何密钥；只有在做了安全修正之后才允许重试一次。</p>
+      </div>
+      <div class="note">
+        <p><strong>结果为空或不全</strong></p>
+        <p>把实际查询范围和提供方状态讲清楚，缺的字段就留空，不从记忆里补。</p>
+      </div>
+      <div class="note">
+        <p><strong>被要求换数据源</strong></p>
+        <p>用户点名要这个连接器时，不静默换成别的来源。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 结果契约 ===== -->
+  <section id="contract">
+    <h2><span class="num">06</span>结果交付约定</h2>
+    <p class="sub">把「查到的事实」和「我的推断」分开写。</p>
+    <div class="note ok">
+      <p>返回的标识、链接、路径、日期、时间戳、单位、筛选条件、分页范围、总数和状态一律原样保留；一页结果、一次抽样或一段预览，都不要说成「全部」。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>基于 github-remote 技能文档整理 · 单页静态版</span>
+  <span>可自由分享与二次修改</span>
+</footer>
+
+</body>
+</html>
